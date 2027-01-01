@@ -8,6 +8,19 @@ Most apps send every request to one expensive AI model. Many of those requests w
 
 Picking a model for each request is already solved by free tools. This project handles the part they leave open: how much evidence is enough, and what happens when a model that was fine in March isn't fine in June.
 
+## Architecture
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
+  <img src="docs/architecture-light.png" alt="An app sends requests to a FastAPI gateway, and the expensive model answers. A sample goes to Postgres, where a worker tries the cheap models unseen, marks the answers and adds to the evidence. Once a cheap model is proven, the gateway sends it the requests. Prometheus and Grafana show what is happening.">
+</picture>
+
+1. The app sends each request to the gateway, and the expensive model answers.
+2. A random share of requests is saved in Postgres for checking.
+3. A worker takes those checks and tries the cheap models on them, out of sight.
+4. The marks are added to the evidence in Postgres, together with any decision they lead to.
+5. Once a cheap model is proven, the gateway sends it the requests. Checks carry on, and a drop in quality switches it back.
+
 ## How it works
 
 Say a bank's app asks "is this message about a stolen card?" thousands of times a day.
@@ -16,12 +29,6 @@ Say a bank's app asks "is this message about a stolen card?" thousands of times 
 2. **Every answer is marked.** Either the app reports the right answer once it knows it, or another AI model marks it.
 3. **The evidence adds up.** The team sets how much worse is too much, 5 points in 100 by default. A cheap model takes over only when the evidence rules out a bigger gap than that.
 4. **Checks carry on.** If the cheap model gets worse, the expensive one takes over again and the cheap one has to prove itself from scratch.
-
-```
-app ──► gateway ──► model with the job ──► customer
-           │
-           └─ sample ─► Postgres ─► worker ─► other models ─► marks ─► proof ─► switch, or switch back
-```
 
 Apps call it like the OpenAI API, and name the kind of request:
 
@@ -75,6 +82,8 @@ Three open models on one computer, with Qwen3 4B as the "expensive" one. Every c
 | Stolen card alerts, on real bank messages | Cheap model 94% right, expensive 86%, smallest 50% | Dropped the smallest, switched to the cheap one after 105 checks |
 | The smallest model put in under the cheap one's name | 54% right, expensive 83% | Switched back after 177 checks |
 | Refund sums | Expensive model 80% right, cheap 5%, smallest 0% | Gave up after 40 checks and kept the expensive model |
+
+![The end of the live run: a worse model was put in under the cheap one's name, the drop alarm reached its limit, and the expensive model took over again.](docs/switch.jpg)
 
 The models are free, so the prices in this run are made up. Every mark is in [`results/live.csv`](results/live.csv). It shows the switching working, not a saving. The commands are in [`live/`](live/README.md).
 
