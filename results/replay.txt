@@ -1,0 +1,26 @@
+rule                 kinds switched    wrong     net saving at 10k / 100k / 1M
+average of 100               7.4/11    23.9%                   42% / 52% / 53%
+average of 500               7.0/11    10.2%                   -1% / 46% / 50%
+average of 2000              6.9/11     5.1%                 -107% / 31% / 49%
+proof at 10000               2.6/11     0.3%                                8%
+proof at 100000              4.9/11     0.2%                               29%
+proof at 1000000             4.9/11     0.2%                               32%
+proof                        4.9/11     0.2%                    2% / 29% / 32%
+marker {'marks_flipped': 0.05, 'audit_questions': 1000, 'ignored': {'kinds_switched': 3.9999999999999996, 'wrong_share': 0.006250000000000001}, 'allowed for': {'kinds_switched': 2.3, 'wrong_share': 0.0}}
+marker {'marks_flipped': 0.1, 'audit_questions': 1000, 'ignored': {'kinds_switched': 3.625, 'wrong_share': 0.020689655172413796}, 'allowed for': {'kinds_switched': 1.7, 'wrong_share': 0.0}}
+marker {'marks_flipped': 0.2, 'audit_questions': 1000, 'ignored': {'kinds_switched': 4.2, 'wrong_share': 0.05357142857142856}, 'allowed for': {'kinds_switched': 1.25, 'wrong_share': 0.0}}
+drop {'kind': 'short facts', 'approved': 'qwen3-235b-a22b-2507', 'swapped_in': 'deepseek-v3.1-terminus', 'before': np.float64(0.059), 'after': np.float64(-0.234), 'caught': 1.0, 'checks_median': 204.5, 'checks_95': 341.0, 'false_alarm_runs': 0.0}
+drop {'kind': 'everyday requests', 'approved': 'qwen3-235b-a22b-2507', 'swapped_in': 'gemini-2.5-flash', 'before': np.float64(0.033), 'after': np.float64(-0.142), 'caught': 1.0, 'checks_median': 508.5, 'checks_95': 962.4, 'false_alarm_runs': 0.0}
+drop {'kind': 'general knowledge', 'approved': 'deepseek-v3.1-terminus', 'swapped_in': 'deepseek-v3-0324', 'before': np.float64(-0.033), 'after': np.float64(-0.094), 'caught': 1.0, 'checks_median': 1244.5, 'checks_95': 2919.0, 'false_alarm_runs': 0.0}
+drop {'kind': 'bug fixes in real code', 'approved': 'deepseek-v3.1-terminus', 'swapped_in': 'intern-s1', 'before': np.float64(0.096), 'after': np.float64(-0.08), 'caught': 0.7, 'checks_median': 2927.5, 'checks_95': 5604.6, 'false_alarm_runs': 0.0}
+bug fixes in real code      good enough  7/9   switched 1.00 wrong 0.000 checks 162 $19.12 deepseek-v3.1-terminus
+coding                      good enough  0/11  switched 0.00 wrong 0.000 checks 154 $28.75 None
+competition maths           good enough  2/11  switched 0.81 wrong 0.000 checks 902 $82.86 qwen3-235b-a22b-thinking-2507
+customer service with tools good enough  0/10  switched 0.00 wrong 0.000 checks 48 $39.47 None
+everyday requests           good enough  7/11  switched 1.00 wrong 0.000 checks 364 $39.32 qwen3-235b-a22b-2507
+expert exam questions       good enough  0/10  switched 0.00 wrong 0.000 checks 50 $11.39 None
+general knowledge           good enough  4/9   switched 0.29 wrong 0.005 checks 2000 $99.12 deepseek-r1-0528
+graduate science            good enough  1/11  switched 0.01 wrong 0.000 checks 2000 $62.83 qwen3-235b-a22b-thinking-2507
+olympiad maths              good enough  2/10  switched 0.84 wrong 0.003 checks 1482 $68.76 deepseek-r1-0528
+short facts                 good enough  2/11  switched 0.97 wrong 0.000 checks 383 $15.60 qwen3-235b-a22b-2507
+visual puzzles              good enough  0/11  switched 0.00 wrong 0.000 checks 40 $11.92 None
