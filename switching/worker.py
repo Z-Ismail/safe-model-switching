@@ -23,6 +23,7 @@ DIFFERENCE = Gauge(
     "switching_difference", "Average mark against the expensive model", ["kind", "model"]
 )
 ON_CHEAP = Gauge("switching_on_cheap_model", "1 when a cheap model answers", ["kind"])
+WAITING = Gauge("switching_checks_waiting", "Checks not finished yet", ["kind"])
 SAVED = Gauge("switching_saved_dollars", "Saved after paying for checks", ["kind"])
 
 ATTEMPTS = 5
@@ -108,6 +109,7 @@ class Worker:
 
         for row in self.store.kinds():
             e, name = row["evidence"], row["name"]
+            WAITING.labels(name).set(row["waiting"])
             ON_CHEAP.labels(name).set(row["model"] != e["expensive"])
             need = np.log(len(e["models"]) / e["risk"])
             for m, best, n, total in zip(

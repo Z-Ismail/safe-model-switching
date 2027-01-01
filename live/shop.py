@@ -42,17 +42,18 @@ def main():
         return next(k for k in http.get("/v1/kinds").json() if k["name"] == a.kind)
 
     questions = islice(KINDS[a.kind](a.seed), a.most)
-    with ThreadPoolExecutor(2) as pool:
+    with ThreadPoolExecutor(1) as pool:
         while batch := list(islice(questions, 10)):
             models = list(pool.map(ask, batch))
             sent += len(batch)
             now = state()
+            while now["waiting"] > 5:  # let a slow computer catch up
+                time.sleep(0.5)
+                now = state()
             e = now["evidence"]
             checks = e.get("watched") or e["checks"]
-            print(
-                f"{sent:>5} requests  {now['state']:<9} answered by {models[-1]:<6} {checks} checks",
-                flush=True,
-            )
+            line = f"{sent:>5} requests  {now['state']:<9} answered by {models[-1]:<6}"
+            print(f"{line} {checks} checks", flush=True)
             if now["state"] == a.until:
                 print(now["reason"])
                 break

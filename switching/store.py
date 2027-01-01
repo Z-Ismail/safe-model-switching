@@ -55,7 +55,10 @@ class Store:
 
     def kinds(self):
         with self.pool.connection() as db:
-            return db.execute("SELECT * FROM kinds ORDER BY name").fetchall()
+            return db.execute(
+                "SELECT k.*, (SELECT count(*) FROM checks WHERE kind = k.name AND round = k.round"
+                " AND status IN ('asking', 'marking')) AS waiting FROM kinds k ORDER BY name"
+            ).fetchall()
 
     def switches(self):
         with self.pool.connection() as db:

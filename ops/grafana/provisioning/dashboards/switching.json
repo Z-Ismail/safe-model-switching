@@ -50,6 +50,10 @@
      "calcs": [
       "lastNotNull"
      ]
+    },
+    "text": {
+     "titleSize": 18,
+     "valueSize": 26
     }
    },
    "targets": [
@@ -61,9 +65,9 @@
    ]
   },
   {
-   "id": 2,
+   "id": 7,
    "type": "stat",
-   "title": "Saved so far, after paying for checks",
+   "title": "Checks counted",
    "gridPos": {
     "x": 12,
     "y": 0,
@@ -76,25 +80,32 @@
    },
    "fieldConfig": {
     "defaults": {
-     "unit": "currencyUSD",
-     "decimals": 4
+     "unit": "short",
+     "noValue": "0",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     }
     },
     "overrides": []
    },
    "options": {
     "colorMode": "value",
     "graphMode": "none",
-    "textMode": "value_and_name",
+    "textMode": "value",
     "reduceOptions": {
      "calcs": [
       "lastNotNull"
      ]
+    },
+    "text": {
+     "valueSize": 40
     }
    },
    "targets": [
     {
      "refId": "A",
-     "expr": "switching_saved_dollars",
+     "expr": "sum by (kind) (switching_checks_total{result=\"counted\"})",
      "legendFormat": "{{kind}}"
     }
    ]
@@ -107,7 +118,7 @@
    "gridPos": {
     "x": 0,
     "y": 4,
-    "w": 12,
+    "w": 24,
     "h": 8
    },
    "datasource": {
@@ -163,10 +174,10 @@
    "title": "Drop alarm",
    "description": "Switches back at 100%",
    "gridPos": {
-    "x": 12,
-    "y": 4,
-    "w": 12,
-    "h": 8
+    "x": 0,
+    "y": 12,
+    "w": 24,
+    "h": 6
    },
    "datasource": {
     "type": "prometheus",
@@ -216,15 +227,56 @@
    ]
   },
   {
+   "id": 6,
+   "type": "timeseries",
+   "title": "Customer requests a minute, by who answered",
+   "description": "",
+   "gridPos": {
+    "x": 0,
+    "y": 18,
+    "w": 24,
+    "h": 7
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "min": 0,
+     "custom": {
+      "lineWidth": 2,
+      "fillOpacity": 8
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom"
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "60 * sum by (kind, model) (rate(switching_requests_total[30s]))",
+     "legendFormat": "{{kind}}: {{model}}"
+    }
+   ]
+  },
+  {
    "id": 5,
    "type": "timeseries",
    "title": "Cheap model against the expensive one",
    "description": "Average mark, 0 means equal",
    "gridPos": {
     "x": 0,
-    "y": 12,
-    "w": 12,
-    "h": 8
+    "y": 25,
+    "w": 24,
+    "h": 7
    },
    "datasource": {
     "type": "prometheus",
@@ -256,15 +308,14 @@
    ]
   },
   {
-   "id": 6,
-   "type": "timeseries",
-   "title": "Requests a second, by model",
-   "description": "",
+   "id": 2,
+   "type": "stat",
+   "title": "Saved so far, after paying for checks",
    "gridPos": {
-    "x": 12,
-    "y": 12,
-    "w": 12,
-    "h": 8
+    "x": 0,
+    "y": 32,
+    "w": 24,
+    "h": 4
    },
    "datasource": {
     "type": "prometheus",
@@ -272,27 +323,26 @@
    },
    "fieldConfig": {
     "defaults": {
-     "unit": "reqps",
-     "min": 0,
-     "custom": {
-      "lineWidth": 2,
-      "fillOpacity": 8
-     }
+     "unit": "currencyUSD",
+     "decimals": 4
     },
     "overrides": []
    },
    "options": {
-    "legend": {
-     "showLegend": true,
-     "displayMode": "list",
-     "placement": "bottom"
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value_and_name",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
     }
    },
    "targets": [
     {
      "refId": "A",
-     "expr": "sum by (kind, model) (rate(switching_requests_total[30s]))",
-     "legendFormat": "{{kind}}: {{model}}"
+     "expr": "switching_saved_dollars",
+     "legendFormat": "{{kind}}"
     }
    ]
   }

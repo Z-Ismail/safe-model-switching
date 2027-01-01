@@ -7,7 +7,7 @@ from switching.proof import DropAlarm, SwitchProof
 from .data import draw, trial
 
 LIMIT = 0.05
-RISK = 0.05
+RISK = 0.025  # what a first trial gets. The gateway keeps the rest for later trials
 SAMPLE = 0.10  # share of requests checked while a cheap model is on trial
 WATCH = 0.05  # share checked after it takes over
 PATIENCE = 2
