@@ -66,7 +66,7 @@ def create(settings=None, store=None, models=None, sample=random.random):
         if key and not secrets.compare_digest(sent.encode(), key.encode()):
             raise HTTPException(401, "wrong or missing key")
 
-    app = FastAPI(title="Safe model switching", lifespan=lifespan)
+    app = FastAPI(title="Safe AI model switching", lifespan=lifespan)
 
     @app.post("/v1/chat/completions", dependencies=[Depends(allowed)])
     def chat(body: Chat, later: BackgroundTasks):

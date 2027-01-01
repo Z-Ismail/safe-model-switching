@@ -1,4 +1,4 @@
-# Safe Switching to Cheaper AI Models
+# Safe AI Model Switching
 
 A gateway that moves AI requests to a cheaper model only once live checks prove its answers are good enough, and moves them back by itself if they get worse. Built with Python, FastAPI, LiteLLM and Postgres.
 

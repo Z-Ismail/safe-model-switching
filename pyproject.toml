@@ -1,5 +1,5 @@
 [project]
-name = "safe-model-switching"
+name = "safe-ai-model-switching"
 version = "0.1.0"
 description = "Moves AI requests to a cheaper model only once live checks prove it is good enough, and switches back if quality drops"
 requires-python = ">=3.12"
