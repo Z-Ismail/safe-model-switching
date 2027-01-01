@@ -68,7 +68,15 @@ Big drops are caught quickly. A model that ends up just past the limit takes tho
 
 ### Live, on three small models
 
-LIVE
+Three open models on one computer, with Qwen3 4B as the "expensive" one. Every check was marked against the known right answer.
+
+| What was tried | What the checks showed | What it did |
+| --- | --- | --- |
+| Stolen card alerts, on real bank messages | Cheap model 94% right, expensive 86%, smallest 50% | Dropped the smallest, switched to the cheap one after 105 checks |
+| The smallest model put in under the cheap one's name | 54% right, expensive 83% | Switched back after 177 checks |
+| Refund sums | Expensive model 80% right, cheap 5%, smallest 0% | Gave up after 40 checks and kept the expensive model |
+
+The models are free, so the prices in this run are made up. Every mark is in [`results/live.csv`](results/live.csv). It shows the switching working, not a saving. The commands are in [`live/`](live/README.md).
 
 ### Broken on purpose
 

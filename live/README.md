@@ -17,6 +17,8 @@ docker compose up --build -d          # dashboard on http://localhost:3000/d/swi
 python -m live.shop "stolen card alerts" --until switched
 ```
 
+On Linux, add `--host 0.0.0.0` to each `llama-server` so the containers can reach it. That also opens it to your network, so only do it behind a firewall.
+
 To see it switch back, stop the small model and start the tiny one in its place, as `--alias small --port 9002`. Nothing tells the gateway. Then send more requests:
 
 ```sh
