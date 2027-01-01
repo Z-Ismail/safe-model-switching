@@ -112,10 +112,12 @@ def test_slow_cheap_model_does_not_slow_customers(stack):
     s = stack()
     s.set("small", delay=1.5)
     s.start_worker()
-    began = time.monotonic()
+    waits = []
     for n in range(20):
+        began = time.monotonic()
         assert s.ask(n, outcome=False).status_code == 200
-    assert time.monotonic() - began < 5  # waiting for it would take 30 seconds
+        waits.append(time.monotonic() - began)
+    assert max(waits) < 1.5, waits
 
 
 def test_database_goes_away(stack):

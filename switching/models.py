@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 
+import litellm
+
 from .config import Model, Settings
 
 
@@ -24,8 +26,6 @@ class Models:
 
     def ask(self, name: str, messages: list[dict], **params) -> Answer:
         """One answer. A failure comes back as an answer with ok=False, never an exception."""
-        import litellm
-
         model: Model = self.settings.models[name]
         try:
             got = litellm.completion(
