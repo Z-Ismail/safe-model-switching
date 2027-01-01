@@ -1,0 +1,36 @@
+# Three small free models on one computer, served by llama.cpp.
+# They cost nothing to run, so the prices are pretend: typical for a large, a small and a
+# very small paid model. Every money figure from this set-up is pretend too.
+database = "postgresql://postgres:pg@localhost:5433/switching"
+expensive = "big"
+timeout = 120
+
+[defaults]
+marker = "outcome"
+sample = 1.0        # check everything, because this computer only manages about one a second
+watch = 1.0
+most_checks = 1500
+
+[models.big]        # Qwen3 4B
+litellm = "openai/big"
+base_url = "http://localhost:9001/v1"
+input_price = 1.25
+output_price = 10.0
+extra = { api_key = "none", extra_body = { chat_template_kwargs = { enable_thinking = false } } }
+
+[models.small]      # Qwen2.5 1.5B
+litellm = "openai/small"
+base_url = "http://localhost:9002/v1"
+input_price = 0.10
+output_price = 0.40
+extra = { api_key = "none" }
+
+[models.tiny]       # Qwen2.5 0.5B
+litellm = "openai/tiny"
+base_url = "http://localhost:9003/v1"
+input_price = 0.05
+output_price = 0.10
+extra = { api_key = "none" }
+
+[kinds."stolen card alerts"]
+[kinds."refund sums"]
